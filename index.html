@@ -791,7 +791,7 @@
         <h2 class="package-name">Invitación Normal</h2>
         <span class="package-type">Personalizada</span>
 
-        <div class="mockup-container" style="gap: 6px; overflow-x: auto; padding: 4px 6px;">
+        <div class="mockup-container" style="gap: 6px; overflow-x: auto; justify-content: safe center; padding: 4px 6px;">
           <div class="mini-phone img-preview-phone" onclick="abrirMuestraImagen('brianna')" title="Toca para ver muestra Cumpleaños Brianna ($50)" style="width:66px; height:136px; flex-shrink:0;">
             <img id="thumbMuestra50" src="ejemplo-50.jpg" alt="Muestra Invitación $50 Brianna" loading="lazy" />
           </div>
@@ -806,6 +806,9 @@
           </div>
           <div class="mini-phone img-preview-phone" onclick="abrirMuestraImagen('ranita')" title="Toca para ver muestra Infantil Ranita Ali Sebastián ($50)" style="width:66px; height:136px; flex-shrink:0; border-color:#22c55e; box-shadow:0 0 16px rgba(34,197,94,0.45);">
             <img id="thumbMuestra50Ranita" src="ejemplo-50-ranita.jpg" alt="Muestra Invitación $50 Infantil Ranita Ali Sebastián" loading="lazy" />
+          </div>
+          <div class="mini-phone img-preview-phone" onclick="abrirMuestraImagen('grinch')" title="Toca para ver muestra Navideña Grinch Oliber Andre ($50)" style="width:66px; height:136px; flex-shrink:0; border-color:#dc2626; box-shadow:0 0 16px rgba(220,38,38,0.5);">
+            <img id="thumbMuestra50Grinch" src="ejemplo-50-grinch.jpg" alt="Muestra Invitación $50 Navideña Grinch Oliber Andre" loading="lazy" />
           </div>
         </div>
 
@@ -1149,12 +1152,16 @@
         <button type="button" id="tab50Ranita" class="sample-tab-btn" onclick="cambiarMuestra50('ranita')">
           🐸 Ranita Ali Sebastián
         </button>
+        <button type="button" id="tab50Grinch" class="sample-tab-btn" onclick="cambiarMuestra50('grinch')">
+          🎄 Grinch Oliber Andre
+        </button>
       </div>
       <img id="fullMuestra50" src="ejemplo-50.jpg" alt="Muestra Invitación $50 Brianna K-Pop Demon Hunters" />
       <img id="fullMuestra50Ximena" src="ejemplo-50-ximena.jpg" alt="Muestra Invitación $50 XV Ximena Sin Botones" style="display:none; border-color:rgba(96, 165, 250, 0.75); box-shadow:0 0 35px rgba(59, 130, 246, 0.5);" />
       <img id="fullMuestra50BabyShower" src="ejemplo-50-babyshower.jpg" alt="Muestra Invitación $50 Baby Shower Mariel" style="display:none; border-color:rgba(251, 191, 36, 0.75); box-shadow:0 0 35px rgba(245, 158, 11, 0.5);" />
       <img id="fullMuestra50Roblox" src="ejemplo-50-roblox.jpg" alt="Muestra Invitación $50 Infantil Roblox Ricardo Javier" style="display:none; border-color:rgba(239, 68, 68, 0.75); box-shadow:0 0 35px rgba(239, 68, 68, 0.5);" />
       <img id="fullMuestra50Ranita" src="ejemplo-50-ranita.jpg" alt="Muestra Invitación $50 Infantil Ranita Ali Sebastián" style="display:none; border-color:rgba(34, 197, 94, 0.75); box-shadow:0 0 35px rgba(34, 197, 94, 0.5);" />
+      <img id="fullMuestra50Grinch" src="ejemplo-50-grinch.jpg" alt="Muestra Invitación $50 Navideña Grinch Oliber Andre" style="display:none; border-color:rgba(220, 38, 38, 0.8); box-shadow:0 0 35px rgba(220, 38, 38, 0.55);" />
       <div style="display:flex; gap:10px; width:100%;">
         <a href="https://wa.me/526623355306?text=Hola,%20vi%20las%20muestras%20de%20$50%20y%20me%20interesa%20el%20paquete%20de%20Invitaci%C3%B3n%20Normal%20Personalizada" target="_blank" rel="noopener noreferrer" class="btn-action-primary btn-whatsapp-order" style="flex:1;">
           💬 Pedir por WhatsApp ($50)
@@ -1239,23 +1246,27 @@
       const imgBabyShower = document.getElementById('fullMuestra50BabyShower');
       const imgRoblox = document.getElementById('fullMuestra50Roblox');
       const imgRanita = document.getElementById('fullMuestra50Ranita');
+      const imgGrinch = document.getElementById('fullMuestra50Grinch');
       const tabBrianna = document.getElementById('tab50Brianna');
       const tabXimena = document.getElementById('tab50Ximena');
       const tabBabyShower = document.getElementById('tab50BabyShower');
       const tabRoblox = document.getElementById('tab50Roblox');
       const tabRanita = document.getElementById('tab50Ranita');
+      const tabGrinch = document.getElementById('tab50Grinch');
 
       imgBrianna.style.display = 'none';
       imgXimena.style.display = 'none';
       if (imgBabyShower) imgBabyShower.style.display = 'none';
       if (imgRoblox) imgRoblox.style.display = 'none';
       if (imgRanita) imgRanita.style.display = 'none';
+      if (imgGrinch) imgGrinch.style.display = 'none';
 
       tabBrianna.classList.remove('active');
       tabXimena.classList.remove('active');
       if (tabBabyShower) tabBabyShower.classList.remove('active');
       if (tabRoblox) tabRoblox.classList.remove('active');
       if (tabRanita) tabRanita.classList.remove('active');
+      if (tabGrinch) tabGrinch.classList.remove('active');
 
       if (cual === 'ximena') {
         imgXimena.style.display = 'block';
@@ -1269,6 +1280,9 @@
       } else if (cual === 'ranita') {
         if (imgRanita) imgRanita.style.display = 'block';
         if (tabRanita) tabRanita.classList.add('active');
+      } else if (cual === 'grinch') {
+        if (imgGrinch) imgGrinch.style.display = 'block';
+        if (tabGrinch) tabGrinch.classList.add('active');
       } else {
         imgBrianna.style.display = 'block';
         tabBrianna.classList.add('active');
