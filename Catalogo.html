@@ -505,6 +505,81 @@
       text-shadow: 0 1px 2px rgba(40, 20, 20, 0.5);
     }
 
+    .btn-live-racing {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #0f172a;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.5);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      font-weight: 800;
+    }
+
+    .demo-100-card {
+      width: 100%;
+      max-width: 390px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0d1b36;
+      border: 2px solid rgba(250, 204, 21, 0.65);
+      box-shadow: 0 0 35px rgba(37, 99, 235, 0.45);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .demo-100-card img {
+      width: 100%;
+      max-height: 58dvh;
+      object-fit: contain;
+      background: #fff;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .demo-100-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 14px 14px;
+      background: linear-gradient(180deg, rgba(13, 27, 54, 0.96), rgba(7, 17, 36, 0.98));
+    }
+
+    .demo-100-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      transition: transform 0.15s ease;
+    }
+    .demo-100-btn:active { transform: scale(0.97); }
+    .demo-100-btn-gold {
+      background: linear-gradient(135deg, #c9a227, #8a6a1f);
+      color: #fff;
+      border: 1px solid #fde68a;
+    }
+    .demo-100-btn-wa {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      border: 1px solid #86efac;
+    }
+    .demo-100-btn-wine {
+      background: linear-gradient(135deg, #680b20, #981633);
+      color: #fff;
+      border: 1px solid #f0d78e;
+    }
+    .demo-100-btn-champagne {
+      background: linear-gradient(135deg, #876017, #c19234);
+      color: #fff;
+      border: 1px solid #fef3c7;
+    }
+
     .btn-whatsapp-order {
       background: linear-gradient(135deg, #10b981, #059669);
       color: #fff;
@@ -848,9 +923,15 @@
         <h2 class="package-name">Invitación Normal</h2>
         <span class="package-type">Con Botones</span>
 
-        <div class="mockup-container">
-          <div class="mini-phone img-preview-phone" onclick="abrirMuestra100()" title="Toca para probar la muestra de $100 con botones" style="border-color:#38bdf8; box-shadow:0 0 16px rgba(56,189,248,0.45);">
+        <div class="mockup-container" style="gap: 6px; overflow-x: auto; justify-content: safe center; padding: 4px 6px;">
+          <div class="mini-phone img-preview-phone" onclick="abrirMuestra100('ximena')" title="Toca para probar muestra $100 XV Ximena" style="width:74px; height:136px; flex-shrink:0; border-color:#38bdf8; box-shadow:0 0 16px rgba(56,189,248,0.45);">
             <img id="thumbMuestra100" src="ejemplo-100.jpg" alt="Muestra Invitación $100 XV Ximena Con Botones" loading="lazy" />
+          </div>
+          <div class="mini-phone img-preview-phone" onclick="abrirMuestra100('guadalupe')" title="Toca para probar muestra $100 Virgen de Guadalupe" style="width:74px; height:136px; flex-shrink:0; border-color:#eab308; box-shadow:0 0 16px rgba(234,179,8,0.45);">
+            <img id="thumbMuestra100Guadalupe" src="ejemplo-100-guadalupe.jpg" alt="Muestra Invitación $100 Velación Virgen de Guadalupe" loading="lazy" />
+          </div>
+          <div class="mini-phone img-preview-phone" onclick="abrirMuestra100('damaris')" title="Toca para probar muestra $100 XV Damaris Guadalupe" style="width:74px; height:136px; flex-shrink:0; border-color:#be123c; box-shadow:0 0 16px rgba(190,18,60,0.45);">
+            <img id="thumbMuestra100Damaris" src="ejemplo-100-damaris.jpg" alt="Muestra Invitación $100 XV Damaris Guadalupe" loading="lazy" />
           </div>
         </div>
 
@@ -875,8 +956,8 @@
 
         <div class="card-cursive-note">Todo en un solo clic</div>
 
-        <button type="button" onclick="abrirMuestra100()" class="btn-action-primary btn-live-blue" style="margin-bottom: 8px;">
-          📄 Ver Muestra Interactiva ($100)
+        <button type="button" onclick="abrirMuestra100('ximena')" class="btn-action-primary btn-live-blue" style="margin-bottom: 8px;">
+          📄 Ver Muestras Interactivas ($100)
         </button>
 
         <a href="https://wa.me/526623355306?text=Hola,%20me%20interesa%20el%20paquete%20de%20$100%20(Invitaci%C3%B3n%20Con%20Botones%20Interactivos)" target="_blank" rel="noopener noreferrer" class="btn-action-primary btn-whatsapp-order">
@@ -894,12 +975,16 @@
         <h2 class="package-name">Invitación Digital</h2>
         <span class="package-type">Animada + Video</span>
 
-        <div class="mockup-container" style="gap: 10px;">
-          <div class="mini-phone img-preview-phone" onclick="abrirMuestra200('esmeralda')" title="Toca para ver video animado XV Esmeralda ($200)" style="width:78px; height:140px; position:relative; border-color:#10b981; box-shadow:0 0 16px rgba(16,185,129,0.5);">
+        <div class="mockup-container" style="gap: 8px; overflow-x: auto; justify-content: safe center; padding: 4px 6px;">
+          <div class="mini-phone img-preview-phone" onclick="abrirMuestra200('andrik')" title="Toca para ver video animado Cars #64 Andrik ($200)" style="width:74px; height:136px; flex-shrink:0; position:relative; border-color:#facc15; box-shadow:0 0 16px rgba(250,204,21,0.55);">
+            <img src="portada-andrik-video.jpg" alt="Vista previa Video Animado Cars #64 Andrik" style="filter: brightness(0.88);" loading="lazy" />
+            <div class="mini-play-icon" style="position:absolute; inset:0; margin:auto;">▶</div>
+          </div>
+          <div class="mini-phone img-preview-phone" onclick="abrirMuestra200('esmeralda')" title="Toca para ver video animado XV Esmeralda ($200)" style="width:74px; height:136px; flex-shrink:0; position:relative; border-color:#10b981; box-shadow:0 0 16px rgba(16,185,129,0.5);">
             <img src="portada-esmeralda-video.jpg" alt="Vista previa Video Animado 60fps XV Esmeralda" style="filter: brightness(0.85);" loading="lazy" />
             <div class="mini-play-icon" style="position:absolute; inset:0; margin:auto;">▶</div>
           </div>
-          <div class="mini-phone img-preview-phone" onclick="abrirMuestra200('brianna')" title="Toca para ver video animado Brianna K-Pop ($200)" style="width:78px; height:140px; position:relative; border-color:#ec4899; box-shadow:0 0 16px rgba(236,72,153,0.5);">
+          <div class="mini-phone img-preview-phone" onclick="abrirMuestra200('brianna')" title="Toca para ver video animado Brianna K-Pop ($200)" style="width:74px; height:136px; flex-shrink:0; position:relative; border-color:#ec4899; box-shadow:0 0 16px rgba(236,72,153,0.5);">
             <img src="ejemplo-50.jpg" alt="Vista previa Video Animado K-Pop Brianna" style="filter: brightness(0.75);" loading="lazy" />
             <div class="mini-play-icon" style="position:absolute; inset:0; margin:auto;">▶</div>
           </div>
@@ -926,7 +1011,7 @@
 
         <div class="card-cursive-note">Una experiencia que se disfruta</div>
 
-        <button type="button" onclick="abrirMuestra200('esmeralda')" class="btn-action-primary btn-live-pink" style="margin-bottom: 8px;">
+        <button type="button" onclick="abrirMuestra200('andrik')" class="btn-action-primary btn-live-pink" style="margin-bottom: 8px;">
           🎬 Ver Videos de Muestra ($200)
         </button>
 
@@ -952,13 +1037,20 @@
         <h2 class="package-name">Invitación en</h2>
         <span class="package-type">Mini Página Web</span>
 
-        <div class="mockup-container">
-          <div class="mini-laptop">
-            <span style="font-size:0.55rem; font-weight:700; color:#38bdf8; margin-bottom:4px;">Estás invitado</span>
-            <div style="display:flex; gap:4px; width:80%;">
-              <div class="mini-btn" style="font-size:0.32rem;">Confirmar</div>
-              <div class="mini-btn location" style="font-size:0.32rem;">Ubicación</div>
-            </div>
+        <div class="mockup-container" style="gap: 10px;">
+          <!-- Muestra 1: Brianna K-Pop -->
+          <div class="mini-phone" onclick="abrirMuestra('brianna')" title="Toca para ver muestra Web Animada Brianna" style="width:78px; height:138px; background:linear-gradient(180deg, #4c0a5e, #0b0218); border-color:#ff2a85; box-shadow:0 0 14px rgba(255,42,133,0.45); cursor:pointer;">
+            <div style="font-size:0.36rem; color:#ff99cc; letter-spacing:0.5px;">K-Pop</div>
+            <div style="font-family:'Playfair Display', serif; font-size:0.56rem; color:#00f0ff; font-weight:700;">Brianna</div>
+            <div class="mini-play-icon" style="width:24px; height:24px; font-size:0.65rem;">▶</div>
+            <div class="mini-btn" style="margin-top:3px; font-size:0.28rem;">Confirmar</div>
+          </div>
+          <!-- Muestra 2: Andrik Cars #64 RPM -->
+          <div class="mini-phone" onclick="abrirMuestra('andrik')" title="Toca para ver muestra Web Animada Cars #64 Andrik" style="width:78px; height:138px; background:linear-gradient(180deg, #1d4ed8, #070d1f); border-color:#facc15; box-shadow:0 0 14px rgba(250,204,21,0.5); cursor:pointer;">
+            <div style="font-size:0.36rem; color:#fde047; letter-spacing:0.5px;">Cars #64</div>
+            <div style="font-family:'Cinzel', serif; font-size:0.56rem; color:#ffffff; font-weight:900;">Andrik</div>
+            <div class="mini-play-icon" style="width:24px; height:24px; font-size:0.65rem; border-color:#facc15; color:#facc15;">▶</div>
+            <div class="mini-btn" style="margin-top:3px; font-size:0.28rem; background:#facc15; color:#0f172a;">Confirmar</div>
           </div>
         </div>
 
@@ -991,9 +1083,14 @@
 
         <div class="card-cursive-note">Todo en un solo lugar + video integrado</div>
 
-        <!-- Botón que abre la muestra en vivo de Brianna sin error 404 -->
+        <!-- Botón Muestra 1: Cumpleaños Brianna -->
         <a href="/Invitations/brianna/" onclick="abrirMuestra('brianna'); return false;" class="btn-action-primary btn-live-pink" style="margin-bottom: 8px;">
           ▶️ Ver Muestra en Vivo (Cumpleaños Brianna)
+        </a>
+
+        <!-- Botón Muestra 2: Cumpleaños Cars #64 Andrik -->
+        <a href="/Invitations/andrik/" onclick="abrirMuestra('andrik'); return false;" class="btn-action-primary btn-live-racing" style="margin-bottom: 8px;">
+          🏁 Ver Muestra en Vivo (Cars #64 - Andrik)
         </a>
 
         <a href="https://wa.me/526623355306?text=Hola,%20me%20interesa%20el%20paquete%20de%20$250%20(Mini%20P%C3%A1gina%20Web%20con%20Video)" target="_blank" rel="noopener noreferrer" class="btn-action-primary btn-whatsapp-order">
@@ -1173,15 +1270,27 @@
     </div>
   </div>
 
-  <!-- Modal Interactivo para ver y probar la Muestra de $100 (PDF con Botones) -->
+  <!-- Modal Interactivo para ver y probar las Muestras de $100 (PDF / Tarjeta con Botones) -->
   <div class="lightbox-modal" id="lightboxModal100" onclick="cerrarMuestra100(event)">
     <div class="lightbox-content">
       <div style="font-size:0.82rem; color:#bae6fd; font-weight:700; text-align:center;">
-        ✨ ¡Prueba tocar los botones de "Confirmar" o "Ver Ubicación" en la invitación! ✨
+        ✨ ¡Prueba tocar los botones interactivos en cualquiera de estas muestras! ✨
       </div>
-      <div class="interactive-100-frame">
+      <div class="sample-switcher">
+        <button type="button" id="tab100Ximena" class="sample-tab-btn active" onclick="cambiarMuestra100('ximena')">
+          👑 XV Ximena
+        </button>
+        <button type="button" id="tab100Guadalupe" class="sample-tab-btn" onclick="cambiarMuestra100('guadalupe')">
+          🙏 Virgen Guadalupe
+        </button>
+        <button type="button" id="tab100Damaris" class="sample-tab-btn" onclick="cambiarMuestra100('damaris')">
+          🌹 XV Damaris
+        </button>
+      </div>
+
+      <!-- Muestra 1: XV Ximena -->
+      <div class="interactive-100-frame" id="panel100Ximena">
         <img id="fullMuestra100" src="ejemplo-100.jpg" alt="Muestra Invitación $100 XV Ximena Con Botones" />
-        <!-- Botón 1 de muestra del PDF: Confirmar Asistencia (desenlazado del número de ventas) -->
         <a
           href="https://wa.me/?text=Hola,%20confirmo%20mi%20asistencia%20a%20los%20XV%20de%20Ximena"
           target="_blank"
@@ -1190,7 +1299,6 @@
           title="Confirmar Asistencia por WhatsApp (Muestra)"
           aria-label="Confirmar Asistencia"
         ></a>
-        <!-- Botón 2 real del PDF: Ver Ubicación -->
         <a
           href="https://maps.app.goo.gl/UbeXaKAKrcPvrtL39"
           target="_blank"
@@ -1200,8 +1308,35 @@
           aria-label="Ver Ubicación"
         ></a>
       </div>
+
+      <!-- Muestra 2: Velación Virgen de Guadalupe -->
+      <div class="demo-100-card" id="panel100Guadalupe" style="display:none; border-color:rgba(234,179,8,0.75);">
+        <img src="ejemplo-100-guadalupe.jpg" alt="Muestra Invitación $100 Velación Virgen de Guadalupe" />
+        <div class="demo-100-actions">
+          <a href="https://maps.app.goo.gl/mAptpXsbBjmjd3Ac6" target="_blank" rel="noopener noreferrer" class="demo-100-btn demo-100-btn-gold">
+            📍 Ver Ubicación en Google Maps (Cascabeles 37)
+          </a>
+          <a href="https://wa.me/?text=Hola,%20confirmo%20mi%20asistencia%20a%20la%20Velaci%C3%B3n%20en%20honor%20a%20la%20Virgen%20de%20Guadalupe" target="_blank" rel="noopener noreferrer" class="demo-100-btn demo-100-btn-wa">
+            💬 Confirmar Asistencia por WhatsApp (Muestra)
+          </a>
+        </div>
+      </div>
+
+      <!-- Muestra 3: XV Años Damaris Guadalupe -->
+      <div class="demo-100-card" id="panel100Damaris" style="display:none; border-color:rgba(190,18,60,0.75);">
+        <img src="ejemplo-100-damaris.jpg" alt="Muestra Invitación $100 XV Damaris Guadalupe" />
+        <div class="demo-100-actions">
+          <a href="https://maps.app.goo.gl/Jw27EQ1AjD9cArwA7?g_st=aw" target="_blank" rel="noopener noreferrer" class="demo-100-btn demo-100-btn-wine">
+            ⛪ Ubicación Misa · Parroquia Sto. Niño de Atocha
+          </a>
+          <a href="https://maps.app.goo.gl/oPSnfQ2FctvYRdct7" target="_blank" rel="noopener noreferrer" class="demo-100-btn demo-100-btn-champagne">
+            🎉 Ubicación Recepción · Casino SNTE 54
+          </a>
+        </div>
+      </div>
+
       <div style="display:flex; gap:10px; width:100%;">
-        <a href="https://wa.me/526623355306?text=Hola,%20vi%20la%20muestra%20de%20Ximena%20y%20me%20interesa%20el%20paquete%20de%20$100%20con%20botones" target="_blank" rel="noopener noreferrer" class="btn-action-primary btn-whatsapp-order" style="flex:1;">
+        <a href="https://wa.me/526623355306?text=Hola,%20vi%20las%20muestras%20interactivas%20y%20me%20interesa%20el%20paquete%20de%20$100%20con%20botones" target="_blank" rel="noopener noreferrer" class="btn-action-primary btn-whatsapp-order" style="flex:1;">
           💬 Pedir Paquete ($100)
         </a>
         <button type="button" class="btn-close-lightbox" onclick="cerrarMuestra100()">
@@ -1220,15 +1355,16 @@
 
       <!-- Selector de video -->
       <div class="sample-switcher" style="margin-bottom: 6px;">
-        <button type="button" class="sample-tab-btn active" id="tabVideoEsmeralda" onclick="cambiarVideo200('esmeralda')">👑 XV Esmeralda (60 fps)</button>
+        <button type="button" class="sample-tab-btn active" id="tabVideoAndrik" onclick="cambiarVideo200('andrik')">🏁 Cars #64 Andrik</button>
+        <button type="button" class="sample-tab-btn" id="tabVideoEsmeralda" onclick="cambiarVideo200('esmeralda')">👑 XV Esmeralda</button>
         <button type="button" class="sample-tab-btn" id="tabVideoBrianna" onclick="cambiarVideo200('brianna')">🎤 K-Pop Brianna</button>
       </div>
 
       <div class="video-200-frame">
-        <video id="videoMuestra200" src="video-esmeralda-60fps.mp4" controls playsinline preload="auto"></video>
+        <video id="videoMuestra200" src="andrik/video-andrik.mp4" controls playsinline preload="auto"></video>
       </div>
       <div style="display:flex; gap:10px; width:100%;">
-        <a id="btnWhatsapp200" href="https://wa.me/526623355306?text=Hola,%20vi%20el%20video%20de%20muestra%20de%20XV%20Esmeralda%20y%20me%20interesa%20el%20paquete%20de%20$200%20(Video%20Animado)" target="_blank" rel="noopener noreferrer" class="btn-action-primary btn-whatsapp-order" style="flex:1;">
+        <a id="btnWhatsapp200" href="https://wa.me/526623355306?text=Hola,%20vi%20el%20video%20de%20muestra%20de%20Cars%20Andrik%20y%20me%20interesa%20el%20paquete%20de%20$200%20(Video%20Animado)" target="_blank" rel="noopener noreferrer" class="btn-action-primary btn-whatsapp-order" style="flex:1;">
           💬 Pedir Paquete ($200)
         </a>
         <button type="button" class="btn-close-lightbox" onclick="cerrarMuestra200()">
@@ -1300,7 +1436,35 @@
       }
     }
 
-    function abrirMuestra100() {
+    function cambiarMuestra100(cual) {
+      const pXim = document.getElementById('panel100Ximena');
+      const pGua = document.getElementById('panel100Guadalupe');
+      const pDam = document.getElementById('panel100Damaris');
+      const tXim = document.getElementById('tab100Ximena');
+      const tGua = document.getElementById('tab100Guadalupe');
+      const tDam = document.getElementById('tab100Damaris');
+
+      if (pXim) pXim.style.display = 'none';
+      if (pGua) pGua.style.display = 'none';
+      if (pDam) pDam.style.display = 'none';
+      if (tXim) tXim.classList.remove('active');
+      if (tGua) tGua.classList.remove('active');
+      if (tDam) tDam.classList.remove('active');
+
+      if (cual === 'guadalupe') {
+        if (pGua) pGua.style.display = 'flex';
+        if (tGua) tGua.classList.add('active');
+      } else if (cual === 'damaris') {
+        if (pDam) pDam.style.display = 'flex';
+        if (tDam) tDam.classList.add('active');
+      } else {
+        if (pXim) pXim.style.display = 'block';
+        if (tXim) tXim.classList.add('active');
+      }
+    }
+
+    function abrirMuestra100(cual) {
+      cambiarMuestra100(cual || 'ximena');
       document.getElementById('lightboxModal100').classList.add('open');
     }
 
@@ -1312,13 +1476,28 @@
 
     function cambiarVideo200(cual) {
       const vid = document.getElementById('videoMuestra200');
+      const tabAnd = document.getElementById('tabVideoAndrik');
       const tabEsme = document.getElementById('tabVideoEsmeralda');
       const tabBri = document.getElementById('tabVideoBrianna');
       const btnWa = document.getElementById('btnWhatsapp200');
+      const inSub = window.location.pathname.includes('/catalogo/');
 
-      if (cual === 'esmeralda') {
+      if (tabAnd) tabAnd.classList.remove('active');
+      if (tabEsme) tabEsme.classList.remove('active');
+      if (tabBri) tabBri.classList.remove('active');
+
+      if (cual === 'andrik') {
+        if (tabAnd) tabAnd.classList.add('active');
+        if (vid) {
+          vid.src = inSub ? '../andrik/video-andrik.mp4' : 'andrik/video-andrik.mp4';
+          vid.currentTime = 0;
+          vid.play().catch(function() {});
+        }
+        if (btnWa) {
+          btnWa.href = 'https://wa.me/526623355306?text=Hola,%20vi%20el%20video%20de%20muestra%20de%20Cars%20Andrik%20y%20me%20interesa%20el%20paquete%20de%20$200%20(Video%20Animado)';
+        }
+      } else if (cual === 'esmeralda') {
         if (tabEsme) tabEsme.classList.add('active');
-        if (tabBri) tabBri.classList.remove('active');
         if (vid) {
           vid.src = 'video-esmeralda-60fps.mp4';
           vid.currentTime = 0;
@@ -1329,7 +1508,6 @@
         }
       } else {
         if (tabBri) tabBri.classList.add('active');
-        if (tabEsme) tabEsme.classList.remove('active');
         if (vid) {
           vid.src = 'video-muestra-200.mp4';
           vid.currentTime = 0;
@@ -1344,7 +1522,7 @@
     function abrirMuestra200(cual) {
       const modal = document.getElementById('lightboxModal200');
       modal.classList.add('open');
-      cambiarVideo200(cual || 'esmeralda');
+      cambiarVideo200(cual || 'andrik');
     }
 
     function cerrarMuestra200(e) {
