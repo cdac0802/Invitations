@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>¡Estás invitado al Cumple #7 de Andrik! 🏁🚗</title>
+
+  <!-- Meta Open Graph para que se vea increíble al compartir en WhatsApp -->
+  <meta property="og:title" content="🏁 ¡Estás invitado al Cumple #7 de Andrik!" />
+  <meta property="og:description" content="Lunes 01 de Marzo • 4:00 PM • Local Los 3 Caballeros. ¡Enciende motores y confirma tu asistencia!" />
+  <meta property="og:type" content="website" />
+
+  <!-- Tipografías de Google Fonts (Estilo Racing / Cars #64 RPM) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Russo+One&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #070d1f;
+      --bg-card: rgba(13, 24, 54, 0.84);
+      --rpm-yellow: #facc15;
+      --rpm-gold: #f59e0b;
+      --rpm-blue: #2563eb;
+      --rpm-sky: #38bdf8;
+      --rpm-red: #ef4444;
+      --rpm-crimson: #dc2626;
+      --text-white: #ffffff;
+      --text-soft: #cbd5e1;
+      --whatsapp-green: #25D366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(250, 204, 21, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 28%, rgba(37, 99, 235, 0.30) 0%, transparent 48%),
+        radial-gradient(circle at 50% 82%, rgba(239, 68, 68, 0.20) 0%, transparent 50%);
+      color: var(--text-white);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* Franja de bandera a cuadros */
+    .checkered-bar {
+      width: 100%;
+      height: 12px;
+      background-image: repeating-conic-gradient(#ffffff 0% 25%, #0f172a 0% 50%);
+      background-size: 16px 16px;
+      opacity: 0.92;
+      flex-shrink: 0;
+    }
+
+    /* Contenedor tipo teléfono (perfecto en celular y centrado en PC) */
+    .app-container {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100dvh;
+      position: relative;
+      padding-bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 1;
+    }
+
+    /* ==========================================
+       PANTALLA DE BIENVENIDA (1 TOQUE = AUDIO ON)
+       ========================================== */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(37, 99, 235, 0.42), rgba(7, 13, 31, 0.98) 70%),
+        #070d1f;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 28px;
+      text-align: center;
+      transition: opacity 0.55s ease, visibility 0.55s ease, transform 0.55s ease;
+    }
+
+    .welcome-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+
+    .welcome-overlay::before,
+    .welcome-overlay::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 14px;
+      background-image: repeating-conic-gradient(#ffffff 0% 25%, #0f172a 0% 50%);
+      background-size: 18px 18px;
+    }
+    .welcome-overlay::before { top: 0; }
+    .welcome-overlay::after { bottom: 0; }
+
+    .traffic-lights {
+      display: inline-flex;
+      gap: 10px;
+      background: #0f172a;
+      border: 2px solid #475569;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .light-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+    .light-dot.red { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
+    .light-dot.yellow { background: #facc15; box-shadow: 0 0 10px #facc15; }
+    .light-dot.green { background: #22c55e; box-shadow: 0 0 12px #22c55e; animation: blinkGreen 1.2s infinite; }
+
+    @keyframes blinkGreen {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.18); }
+    }
+
+    .welcome-badge {
+      background: rgba(250, 204, 21, 0.16);
+      border: 1.5px solid rgba(250, 204, 21, 0.65);
+      color: var(--rpm-yellow);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.3);
+    }
+
+    .welcome-title {
+      font-family: 'Russo One', sans-serif;
+      font-size: 1.85rem;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+    }
+
+    .welcome-name {
+      font-family: 'Russo One', sans-serif;
+      font-size: 3.1rem;
+      letter-spacing: 2px;
+      background: linear-gradient(180deg, #ffffff 0%, #fde047 50%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.55));
+      display: block;
+      margin: 6px 0 4px;
+    }
+
+    .welcome-age {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--rpm-red), #b91c1c);
+      color: #fff;
+      font-family: 'Russo One', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 1.5px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(250, 204, 21, 0.8);
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.5);
+    }
+
+    .welcome-subtitle {
+      color: var(--text-soft);
+      font-size: 0.98rem;
+      max-width: 310px;
+      margin-bottom: 28px;
+      line-height: 1.45;
+    }
+
+    .btn-open-invite {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #0f172a;
+      border: 2.5px solid #ffffff;
+      padding: 16px 32px;
+      font-family: 'Russo One', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.6px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow:
+        0 0 26px rgba(250, 204, 21, 0.75),
+        0 8px 22px rgba(0, 0, 0, 0.45);
+      animation: pulseGlow 1.8s infinite ease-in-out;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-open-invite:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(250, 204, 21, 0.7), 0 0 38px rgba(37, 99, 235, 0.45);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 32px rgba(250, 204, 21, 0.95), 0 0 54px rgba(239, 68, 68, 0.55);
+      }
+    }
+
+    /* ==========================================
+       SECCIÓN 1: VIDEO ANIMADO ARRIBA
+       ========================================== */
+    .video-section {
+      width: 100%;
+      padding: 14px 16px 8px;
+      position: relative;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #0b132b;
+      border: 2.5px solid rgba(250, 204, 21, 0.85);
+      box-shadow:
+        0 0 24px rgba(250, 204, 21, 0.35),
+        0 0 48px rgba(37, 99, 235, 0.30),
+        0 15px 35px rgba(0, 0, 0, 0.7);
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Controles flotantes sobre el video */
+    .video-controls {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+
+    .control-pill {
+      background: rgba(7, 13, 31, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: #fff;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .control-pill:active {
+      transform: scale(0.92);
+    }
+
+    /* Indicador para deslizar hacia abajo */
+    .scroll-hint {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--rpm-yellow);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
+      animation: bounceDown 2s infinite;
+    }
+
+    @keyframes bounceDown {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(6px); }
+      60% { transform: translateY(3px); }
+    }
+
+    /* ==========================================
+       SECCIÓN 2: DETALLES DEL EVENTO (EN MEDIO)
+       ========================================== */
+    .details-section {
+      width: 100%;
+      padding: 14px 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      border-radius: 24px;
+      padding: 0 0 22px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-card-body {
+      padding: 20px 18px 0;
+    }
+
+    .theme-tag {
+      display: inline-block;
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.2), rgba(37, 99, 235, 0.28));
+      border: 1px solid rgba(250, 204, 21, 0.65);
+      color: var(--rpm-yellow);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .honoree-title {
+      font-size: 0.98rem;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .honoree-name {
+      font-family: 'Russo One', sans-serif;
+      font-size: 2.75rem;
+      letter-spacing: 2px;
+      background: linear-gradient(180deg, #ffffff 0%, #fde047 55%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.45));
+      margin: 2px 0 8px;
+    }
+
+    .rpm-emblem {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+      border: 2px solid var(--rpm-yellow);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-family: 'Russo One', sans-serif;
+      font-size: 1rem;
+      color: #ffffff;
+      letter-spacing: 1px;
+      box-shadow: 0 0 18px rgba(37, 99, 235, 0.55);
+      margin-bottom: 16px;
+    }
+
+    .rpm-emblem span {
+      color: var(--rpm-yellow);
+    }
+
+    /* Contador regresivo */
+    .countdown-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--rpm-sky);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .countdown-box {
+      background: rgba(7, 13, 31, 0.85);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border-radius: 14px;
+      padding: 10px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .countdown-number {
+      font-family: 'Russo One', sans-serif;
+      font-size: 1.45rem;
+      color: var(--rpm-yellow);
+      text-shadow: 0 0 10px rgba(250, 204, 21, 0.45);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown-label {
+      font-size: 0.68rem;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* Tarjetas de Fecha, Hora y Dirección */
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-item {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-left: 4px solid var(--rpm-yellow);
+      border-radius: 18px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .info-item.blue-accent {
+      border-left-color: var(--rpm-sky);
+    }
+
+    .info-item.red-accent {
+      border-left-color: var(--rpm-red);
+    }
+
+    .info-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(250, 204, 21, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+
+    .info-item.blue-accent .info-icon {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .info-item.red-accent .info-icon {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .info-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .info-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--rpm-yellow);
+      font-weight: 800;
+    }
+
+    .info-item.blue-accent .info-label {
+      color: var(--rpm-sky);
+    }
+
+    .info-item.red-accent .info-label {
+      color: #fca5a5;
+    }
+
+    .info-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .info-sub {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      line-height: 1.35;
+    }
+
+    /* ==========================================
+       SECCIÓN 3: BOTONES DE ACCIÓN (ABAJO)
+       ========================================== */
+    .actions-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border-radius: 24px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .actions-title {
+      text-align: center;
+      font-family: 'Russo One', sans-serif;
+      font-size: 1.15rem;
+      color: var(--rpm-yellow);
+      letter-spacing: 0.5px;
+    }
+
+    .guest-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .guest-input-group label {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      padding-left: 4px;
+      font-weight: 600;
+    }
+
+    .guest-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: rgba(7, 13, 31, 0.85);
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .guest-input::placeholder {
+      color: rgba(203, 213, 225, 0.45);
+    }
+
+    .guest-input:focus {
+      border-color: var(--rpm-yellow);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+    }
+
+    .btn-action {
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 999px;
+      font-family: 'Russo One', sans-serif;
+      font-size: 1.02rem;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-action:active {
+      transform: scale(0.97);
+    }
+
+    /* Botón 1: Ubicación en Google Maps */
+    .btn-location {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      border: 1.5px solid rgba(56, 189, 248, 0.75);
+      box-shadow: 0 0 20px rgba(37, 99, 235, 0.55);
+    }
+
+    .btn-location:hover {
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.75);
+    }
+
+    /* Botón 2: Confirmar Asistencia por WhatsApp */
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #0f172a;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.55);
+    }
+
+    .btn-whatsapp:hover {
+      box-shadow: 0 0 30px rgba(250, 204, 21, 0.85);
+    }
+
+    /* Pie de página */
+    .brand-footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: rgba(203, 213, 225, 0.65);
+      padding: 0 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       PORTADA DE 1 TOQUE (Activa el video CON SONIDO al instante)
+       ========================================================= -->
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="traffic-lights" aria-hidden="true">
+      <span class="light-dot red"></span>
+      <span class="light-dot yellow"></span>
+      <span class="light-dot green"></span>
+    </div>
+    <div class="welcome-badge">🏁 Invitación Especial • #64 RPM 🏁</div>
+    <h1 class="welcome-title">
+      ¡Estás invitado a la fiesta de
+      <span class="welcome-name" id="welcomeName">ANDRIK!</span>
+    </h1>
+    <div class="welcome-age">🏆 CUMPLE 7 AÑOS 🏆</div>
+    <p class="welcome-subtitle">
+      Sube el volumen 🔊 y toca el botón para encender motores y ver tu invitación en video
+    </p>
+    <button class="btn-open-invite" id="btnOpenInvite" type="button">
+      <span>▶️</span> Ver Invitación con Música
+    </button>
+  </div>
+
+  <!-- =========================================================
+       CONTENEDOR PRINCIPAL DE LA MINI WEB ($250)
+       ========================================================= -->
+  <main class="app-container">
+
+    <!-- 1. VIDEO ARRIBA -->
+    <section class="video-section">
+      <div class="video-frame">
+        <div class="video-controls">
+          <button class="control-pill" id="btnMuteToggle" type="button">
+            <span id="muteIcon">🔊</span> <span id="muteText">Sonido</span>
+          </button>
+          <button class="control-pill" id="btnReplay" type="button">
+            🔄 Repetir
+          </button>
+        </div>
+
+        <video
+          id="inviteVideo"
+          src="video-andrik.mp4"
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          loop
+        ></video>
+      </div>
+
+      <a href="#detalles" class="scroll-hint">
+        <span>Desliza para ver ubicación y confirmar</span>
+        <span>⬇️</span>
+      </a>
+    </section>
+
+    <!-- 2. DETALLES DEL EVENTO EN MEDIO -->
+    <section class="details-section" id="detalles">
+
+      <!-- Encabezado y Contador -->
+      <div class="header-card">
+        <div class="checkered-bar" aria-hidden="true"></div>
+        <div class="header-card-body">
+          <span class="theme-tag" id="themeTag">🏁 Gran Carrera #64 RPM 🏆</span>
+          <p class="honoree-title">Festejamos los 7 años de</p>
+          <h2 class="honoree-name" id="honoreeName">ANDRIK</h2>
+          <div class="rpm-emblem">🚗 <span>RPM #64</span> • ¡ENCIENDE MOTORES!</div>
+
+          <p class="countdown-title">⏱️ Faltan para arrancar la carrera:</p>
+
+          <!-- Cuenta regresiva automática -->
+          <div class="countdown-grid" id="countdownGrid">
+            <div class="countdown-box">
+              <span class="countdown-number" id="cdDays">00</span>
+              <span class="countdown-label">Días</span>
+            </div>
+            <div class="countdown-box">
+              <span class="countdown-number" id="cdHours">00</span>
+              <span class="countdown-label">Horas</span>
+            </div>
+            <div class="countdown-box">
+              <span class="countdown-number" id="cdMins">00</span>
+              <span class="countdown-label">Min</span>
+            </div>
+            <div class="countdown-box">
+              <span class="countdown-number" id="cdSecs">00</span>
+              <span class="countdown-label">Seg</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjetas de información clave -->
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-icon">📅</div>
+          <div class="info-content">
+            <span class="info-label">Fecha y Hora</span>
+            <span class="info-value" id="eventDateText">Lunes 01 de Marzo</span>
+            <span class="info-sub" id="eventTimeText">En punto de las 4:00 PM</span>
+          </div>
+        </div>
+
+        <div class="info-item blue-accent">
+          <div class="info-icon">📍</div>
+          <div class="info-content">
+            <span class="info-label">Lugar / Pista del Evento</span>
+            <span class="info-value" id="eventPlaceText">Local Los 3 Caballeros</span>
+            <span class="info-sub" id="eventAddressText">Ramón Ángel Amante y Olivares, Col. Santa Isabel</span>
+          </div>
+        </div>
+
+        <div class="info-item red-accent">
+          <div class="info-icon">🏆</div>
+          <div class="info-content">
+            <span class="info-label">¡Prepárate para la gran piñata!</span>
+            <span class="info-value">¡Nos vamos a divertir a toda velocidad!</span>
+            <span class="info-sub">Sé puntual para la salida y ven a celebrar con Andrik 🏁🎉</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. LOS 2 BOTONES ABAJO (Ubicación + Confirmación WhatsApp) -->
+      <div class="actions-card">
+        <h3 class="actions-title">🏁 ¿Nos acompañas en la pista? 🏁</h3>
+
+        <!-- Botón 1: Ubicación en Google Maps -->
+        <a
+          href="https://maps.app.goo.gl/yPRfmRYNgerrAkpe8"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-action btn-location"
+          id="btnMaps"
+        >
+          <span>📍</span> Ver Ubicación en Google Maps
+        </a>
+
+        <!-- Campo opcional para personalizar el mensaje de WhatsApp -->
+        <div class="guest-input-group">
+          <label for="guestNameInput">Tu nombre o familia (para confirmar):</label>
+          <input
+            type="text"
+            id="guestNameInput"
+            class="guest-input"
+            placeholder="Ej. Familia López / Tía Ana"
+          />
+        </div>
+
+        <!-- Botón 2: Confirmar por WhatsApp -->
+        <button type="button" class="btn-action btn-whatsapp" id="btnWhatsapp">
+          <span>💬</span> Confirmar Asistencia por WhatsApp
+        </button>
+      </div>
+
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="brand-footer">
+      🏁 Invitación Digital Interactiva • Paquete Web Animado 🏁
+    </footer>
+
+  </main>
+
+  <!-- =========================================================
+       CONFIGURACIÓN RÁPIDA (Datos del evento de Andrik)
+       ========================================================= -->
+  <script>
+    const CONFIG = {
+      festejado: "Andrik",
+      edad: "7",
+      fechaTexto: "Lunes 01 de Marzo",
+      horaTexto: "En punto de las 4:00 PM",
+      horaCorta: "4:00 PM",
+      // Lunes 01 de Marzo de 2027 a las 4:00 PM (Hermosillo UTC-7)
+      fechaISO: "2027-03-01T16:00:00-07:00",
+      lugar: "Local Los 3 Caballeros",
+      direccion: "Ramón Ángel Amante y Olivares, Col. Santa Isabel",
+      googleMapsUrl: "https://maps.app.goo.gl/yPRfmRYNgerrAkpe8",
+      // Número de WhatsApp de la mamá/cliente (con código 52 de México):
+      telefonoWhatsapp: "526623510712"
+    };
+
+    // Elementos del DOM
+    const welcomeOverlay = document.getElementById('welcomeOverlay');
+    const btnOpenInvite = document.getElementById('btnOpenInvite');
+    const video = document.getElementById('inviteVideo');
+    const btnMuteToggle = document.getElementById('btnMuteToggle');
+    const muteIcon = document.getElementById('muteIcon');
+    const muteText = document.getElementById('muteText');
+    const btnReplay = document.getElementById('btnReplay');
+    const btnMaps = document.getElementById('btnMaps');
+    const btnWhatsapp = document.getElementById('btnWhatsapp');
+    const guestNameInput = document.getElementById('guestNameInput');
+
+    // Aplicar datos de CONFIG
+    document.getElementById('welcomeName').textContent = CONFIG.festejado.toUpperCase() + "!";
+    document.getElementById('honoreeName').textContent = CONFIG.festejado.toUpperCase();
+    document.getElementById('eventDateText').textContent = CONFIG.fechaTexto;
+    document.getElementById('eventTimeText').textContent = CONFIG.horaTexto;
+    document.getElementById('eventPlaceText').textContent = CONFIG.lugar;
+    document.getElementById('eventAddressText').textContent = CONFIG.direccion;
+    btnMaps.href = CONFIG.googleMapsUrl;
+
+    // 1. Portada de 1 toque -> inicia video con sonido
+    btnOpenInvite.addEventListener('click', () => {
+      welcomeOverlay.classList.add('hidden');
+      video.muted = false;
+      video.currentTime = 0;
+      video.play().catch(() => {
+        video.muted = true;
+        video.play();
+        updateMuteButtonUI();
+      });
+      updateMuteButtonUI();
+    });
+
+    // 2. Botón de Silenciar / Activar sonido
+    function updateMuteButtonUI() {
+      if (video.muted) {
+        muteIcon.textContent = '🔇';
+        muteText.textContent = 'Activar sonido';
+      } else {
+        muteIcon.textContent = '🔊';
+        muteText.textContent = 'Sonido ON';
+      }
+    }
+
+    btnMuteToggle.addEventListener('click', () => {
+      video.muted = !video.muted;
+      if (video.paused) video.play();
+      updateMuteButtonUI();
+    });
+
+    // 3. Botón de Repetir video desde el inicio
+    btnReplay.addEventListener('click', () => {
+      video.currentTime = 0;
+      video.play();
+    });
+
+    // 4. Pausar/reproducir al tocar directamente el video
+    video.addEventListener('click', () => {
+      if (video.paused) {
+        video.play();
+      } else {
+        video.pause();
+      }
+    });
+
+    // 5. Botón de Confirmar Asistencia por WhatsApp
+    btnWhatsapp.addEventListener('click', () => {
+      const nombreInvitado = guestNameInput.value.trim();
+      const saludoNombre = nombreInvitado
+        ? `Soy *${nombreInvitado}* y confirmo`
+        : `Confirmo`;
+
+      const mensaje =
+        `¡Hola! 🏁🚗 ${saludoNombre} mi asistencia a la fiesta de los ${CONFIG.edad} años de *${CONFIG.festejado}* ` +
+        `el *${CONFIG.fechaTexto}* a las *${CONFIG.horaCorta}* en *${CONFIG.lugar}* (${CONFIG.direccion}). ¡Ahí nos vemos en la pista! 🏆✨`;
+
+      const url = `https://wa.me/${CONFIG.telefonoWhatsapp}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    // 6. Contador regresivo en tiempo real
+    function actualizarContador() {
+      const meta = new Date(CONFIG.fechaISO).getTime();
+      const ahora = Date.now();
+      const diff = meta - ahora;
+
+      if (diff <= 0) {
+        document.getElementById('cdDays').textContent = "00";
+        document.getElementById('cdHours').textContent = "00";
+        document.getElementById('cdMins').textContent = "00";
+        document.getElementById('cdSecs').textContent = "00";
+        return;
+      }
+
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const segs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(dias).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(horas).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(segs).padStart(2, '0');
+    }
+
+    actualizarContador();
+    setInterval(actualizarContador, 1000);
+  </script>
+</body>
+</html>
